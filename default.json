@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices"
+  ],
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Renovate Dashboard",
+  "automerge": false,
+  "platformAutomerge": false,
+  "labels": ["renovate"],
+  "timezone": "Etc/UTC",
+  "separateMajorMinor": true,
+  "separateMinorPatch": false,
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "Major updates wait for manual approval via the Dependency Dashboard.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Group and label all GitHub Actions updates; batch them weekly (Monday) to cut noise.",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "addLabels": ["github-actions"],
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "Label Go module updates.",
+      "matchManagers": ["gomod"],
+      "addLabels": ["go"]
+    }
+  ]
+}
