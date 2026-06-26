@@ -32,9 +32,10 @@
       "schedule": ["before 9am on monday"]
     },
     {
-      "description": "Label Go module updates.",
+      "description": "Run go mod tidy after Go module updates (keeps go.sum complete) and label them.",
       "matchManagers": ["gomod"],
-      "addLabels": ["go"]
+      "addLabels": ["go"],
+      "postUpdateOptions": ["gomodTidy"]
     }
   ]
 }
