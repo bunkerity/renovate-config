@@ -3,8 +3,10 @@
   "extends": [
     "config:best-practices"
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "Renovate Dashboard",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Renovate Dashboard"
+  },
   "automerge": false,
   "platformAutomerge": false,
   "labels": ["renovate"],
@@ -36,6 +38,74 @@
       "matchManagers": ["gomod"],
       "addLabels": ["go"],
       "postUpdateOptions": ["gomodTidy"]
+    },
+    {
+      "description": "config:best-practices sets a 3 day cooldown for npm packages; keep the org's 7 days for regular updates. Vulnerability PRs still skip it.",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Label all Python updates (every pip-family manager; uv.lock is handled by pep621).",
+      "matchManagers": ["pip_requirements", "pip-compile", "pep621", "pip_setup", "poetry", "pipenv", "setup-cfg", "pep723"],
+      "addLabels": ["python"]
+    },
+    {
+      "description": "Group non-major Python updates; batch them weekly (Monday). Majors stay separate and wait for dashboard approval.",
+      "matchManagers": ["pip_requirements", "pip-compile", "pep621", "pip_setup", "poetry", "pipenv", "setup-cfg", "pep723"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "python",
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "Label all Docker image updates (Dockerfile, Compose, Helm values, Kubernetes manifests, dev containers).",
+      "matchManagers": ["dockerfile", "docker-compose", "helm-values", "kubernetes", "devcontainer"],
+      "matchDatasources": ["docker"],
+      "addLabels": ["docker"]
+    },
+    {
+      "description": "Group non-major Docker image updates, digest refreshes included; batch them weekly (Monday). Majors stay separate and wait for dashboard approval.",
+      "matchManagers": ["dockerfile", "docker-compose", "helm-values", "kubernetes", "devcontainer"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "docker",
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "Label all Helm chart updates.",
+      "matchManagers": ["helmv3", "helm-requirements", "helmfile"],
+      "addLabels": ["helm"]
+    },
+    {
+      "description": "Group non-major Helm chart updates; batch them weekly (Monday). Majors stay separate and wait for dashboard approval.",
+      "matchManagers": ["helmv3", "helm-requirements", "helmfile"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "helm",
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "Label all npm updates.",
+      "matchManagers": ["npm"],
+      "addLabels": ["npm"]
+    },
+    {
+      "description": "Group non-major npm updates; batch them weekly (Monday). Majors stay separate and wait for dashboard approval.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "npm",
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "Label all Terraform updates.",
+      "matchManagers": ["terraform"],
+      "addLabels": ["terraform"]
+    },
+    {
+      "description": "Group non-major Terraform updates; batch them weekly (Monday). Majors stay separate and wait for dashboard approval.",
+      "matchManagers": ["terraform"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "terraform",
+      "schedule": ["before 9am on monday"]
     }
   ]
 }
