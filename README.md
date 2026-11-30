@@ -110,3 +110,8 @@ off the hosted app, keep these defaults:
 ```shell
 npx --yes --package renovate renovate-config-validator default.json
 ```
+
+CI runs the same check with `--strict --no-global` (both files read as repository configs, the way the
+hosted app reads them) on `default.json` and `renovate.json` for every pull request and every push to
+`main` ([`validate.yml`](./.github/workflows/validate.yml)). It pins an exact Renovate
+release, and a `customManagers` entry in this repo's `renovate.json` keeps that pin current.
