@@ -1,0 +1,36 @@
+default.json
+  s_534b2e0aa79f4c::t_b8d5a3507e7a74 56,70,82,94,106
+  s_534b2e0aa79f4c::t_3e1bc8e64a7256 67
+  s_534b2e0aa79f4c::t_27eaaad90cef3f 6-9
+  s_534b2e0aa79f4c::t_9ee34cc12739a9 41-42,49-55,57-62,64-66,68,71-81,83-93,95-105,107-108
+  s_732b89ff56b784::t_5f7955bf2b268f 63,69
+  s_534b2e0aa79f4c::t_05d87b928fa11c 43-48
+README.md
+  s_732b89ff56b784::t_b270030ef692eb 66
+  s_534b2e0aa79f4c::t_b6a4cc70d6df35 44-45,54-65,67-86
+  s_732b89ff56b784::t_0fed979392432f 46-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "217b12ac9a852035da50820d8435e9a11af8f692",
+  "prompts": {},
+  "sessions": {
+    "s_534b2e0aa79f4c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ded26c34-24ca-4fb7-91fa-44a4bbf8476e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_732b89ff56b784": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3aec7d76-ce80-40b6-80ce-a7c3d71a7849",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
