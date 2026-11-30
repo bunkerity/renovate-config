@@ -41,6 +41,49 @@ Repos layer their own `packageRules`, `customManagers`, `enabledManagers`, etc. 
   (`renovate`, `go`, `github-actions`, `major`, `security`), `Etc/UTC` schedule timezone, and a
   weekly batch for GitHub Actions PRs.
 
+## Ecosystem rules
+
+Python, Docker, Helm, npm and Terraform each get a label on every update and one weekly group for
+their non-major updates (Monday, before 9am UTC, like GitHub Actions). Go has a label but no group,
+and GitHub Actions keeps its own rules (see the last two rows).
+
+The weekly ecosystem groups never take majors. A major keeps its own branch, the `major` label and the
+Dependency Dashboard approval. Renovate's own monorepo groups, from `config:recommended`, still bundle
+packages that release together (for example `react` with `react-dom`), so one dashboard approval covers
+that monorepo's major. GitHub Actions majors share one branch, `renovate/major-github-actions`.
+
+| Ecosystem | Managers | Label | Group |
+| --- | --- | --- | --- |
+| Python | `pip_requirements`, `pip-compile`, `pep621`, `pip_setup`, `poetry`, `pipenv`, `setup-cfg`, `pep723` | `python` | `python` |
+| Docker | `dockerfile`, `docker-compose`, `helm-values`, `kubernetes`, `devcontainer` | `docker` | `docker` |
+| Helm charts | `helmv3`, `helm-requirements`, `helmfile` | `helm` | `helm` |
+| npm | `npm` | `npm` | `npm` |
+| Terraform | `terraform` | `terraform` | `terraform` |
+| GitHub Actions | `github-actions` | `github-actions` | `github-actions` (all update types) |
+| Go | `gomod` | `go` | none, `go mod tidy` runs after each update |
+
+- Renovate has no manager named `uv`. `uv.lock` is handled by `pep621`, and `uv pip compile` locks by `pip-compile`.
+- The Docker rules match the `docker` datasource only. The Node, Go, Python and Ruby versions that the `devcontainer` manager reads from other datasources get neither the `docker` label nor the Docker group.
+- The group covers `minor`, `patch` and `digest` updates. Pin updates (`pin`, `pinDigest`) keep Renovate's own `Pin Dependencies` PR.
+- The group schedule never applies to security PRs. Renovate merges `vulnerabilityAlerts` (default `schedule: []`, `minimumReleaseAge: null`, `prCreation: "immediate"`) over the matched package rules, so a security PR ignores the group, the schedule and the cooldown.
+- `config:best-practices` lowers the npm cooldown to 3 days. A rule restores 7 days for npm major, minor and patch updates.
+- A rule in a repo's own `renovate.json` comes after the preset's. If it matches the same dependency and sets no `groupName`, the dependency stays in the preset group. Reset it with `"groupName": null` to keep one dependency out of a group (`bunkerweb-mcp` does this for `mcp`), or set another `groupName`.
+
+## Locking Python with `uv pip compile`
+
+Renovate's `pip-compile` manager also updates `uv pip compile` locks, with these conditions:
+
+- It has no default file pattern. Set `managerFilePatterns` in the repo's `renovate.json`, for example
+  `"pip-compile": { "managerFilePatterns": ["/^requirements(-[a-z]+)?\\.txt$/"] }`.
+- It does not resolve anything itself. It reads the command from the lock's header and runs it again with a newer version.
+- It accepts only the `--option=value` form, so write `--python-version=3.11` and `--constraint=requirements.txt`.
+- The output must be `--output-file=<lock>`. The short `-o` is rejected, and so is any option whose argument follows a space.
+  Renovate throws on the header, and the lock gets no update, if one is wrong. Regenerate the lock once with the new form.
+- `--universal` and `--generate-hashes` are fine.
+- uv's header has no Python version line, so set `constraints.python` too.
+- Set `constraints.uv` to the uv the repo pins (for example in `requirements-build.in`), so Renovate runs the same uv that wrote the locks.
+  A `customManagers` regex entry on `renovate.json` can track that value as the PyPI package `uv`.
+
 ## Running it
 
 This org uses the **hosted Mend Renovate GitHub App** (`github.com/apps/renovate`). No tokens or
