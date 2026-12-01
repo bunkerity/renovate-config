@@ -26,4 +26,4 @@ jobs:
           package-manager-cache: false
 
       - name: Validate default.json and renovate.json
-        run: npx --yes --package renovate@44.258.1 renovate-config-validator --strict --no-global default.json renovate.json
+        run: npx --yes --package renovate@44.259.0 renovate-config-validator --strict --no-global default.json renovate.json
